@@ -1,0 +1,21 @@
+{
+  "name": "tabclinic-demo",
+  "version": "1.0.0",
+  "description": "Interactive TabClinic demo for continual tabular error detection with ForestED artifacts",
+  "main": "capture_pdf.js",
+  "scripts": {
+    "export": "node capture_pdf.js"
+  },
+  "keywords": [
+    "data-quality",
+    "error-detection",
+    "decision-trees",
+    "demo"
+  ],
+  "author": "",
+  "license": "CC-BY-NC-4.0",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.60.0"
+  }
+}

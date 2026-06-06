@@ -1,0 +1,20 @@
+[
+  {
+    "id": "hospital_patch_2",
+    "name": "hospital_patch_2",
+    "dataset": "hospital",
+    "dirty": "data/hospital_error-01.csv",
+    "clean": "data/hospital_clean.csv",
+    "output": "data/hospital_df_test_gpt5_openai_stat",
+    "notes": ""
+  },
+  {
+    "id": "hospital_uploaded_patch_demo",
+    "name": "hospital_uploaded_patch_demo",
+    "dataset": "hospital",
+    "dirty": "data/tabclinic_uploads/hospital/hospital_uploaded_patch_demo/uploaded_dirty.csv",
+    "clean": "data/tabclinic_uploads/hospital/hospital_uploaded_patch_demo/uploaded_clean.csv",
+    "output": "data/hospital_uploaded_patch_demo_tabclinic_run",
+    "notes": ""
+  }
+]
