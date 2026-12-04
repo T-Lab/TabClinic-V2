@@ -7,6 +7,23 @@ with their own language-model API, inspect cell-level execution paths and review
 detected errors. New data is checked by both existing and newly constructed
 trees, while completed assessments remain unchanged.
 
+## Demonstration
+
+[Watch the 1 min 08 s screencast](docs/demo/tabclinic-walkthrough.mp4) · [Download the MP4](https://raw.githubusercontent.com/T-Lab/TabClinic-V2/main/docs/demo/tabclinic-walkthrough.mp4)
+
+The screencast opens with CSV upload in the public release, then follows the
+Hospital benchmark case reported in the paper. Across two 500-row sources, the
+report records 577 detections. On the second source, 14 errors are found only
+by added checks and 17 only by existing checks. The walkthrough traces one
+hospital-name error to its spelling check and examines a measure code missed by
+both ensembles. It includes English narration and on-screen captions.
+
+| Upload a CSV and an optional reference | Inspect the first 500 records |
+| --- | --- |
+| [![CSV upload with an aligned reference file](docs/demo/upload.png)](docs/demo/upload.png) | [![First Hospital assessment with 287 detected errors](docs/demo/first-assessment.png)](docs/demo/first-assessment.png) |
+| **Compare detections on the second source** | **Trace the decision for a hospital name** |
+| [![Comparison showing 276, 273 and 290 detections for existing, added and combined checks](docs/demo/detection-contributions.png)](docs/demo/detection-contributions.png) | [![Expanded decision tree and spelling evidence for row 33](docs/demo/decision-path.png)](docs/demo/decision-path.png) |
+
 ## Run locally
 
 Requires Python 3.10 or later and a modern browser.
