@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabClinic · Data quality</title>
+  <link rel="stylesheet" href="/static/workspace.css"><script src="/static/workspace.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="TabClinic home"><span class="brand-mark">T</span>TabClinic</a><span class="product-label">DATA QUALITY</span><div class="header-actions"><button id="selectData" class="primary">+ Add data</button><button id="newDataset" class="quiet">New workspace</button><button id="modelSettings" class="quiet">Model settings</button><details class="app-menu"><summary>More <span>⌄</span></summary><div class="menu-content"><button id="openDemo" class="quiet">New workspace</button><label>Saved workspaces<select id="datasetHistory" aria-label="Open an existing dataset" hidden></select></label></div></details></div></header>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <main>
+    <section id="workspace">
+      <section class="overview panel"><div class="overview-head"><h1 id="datasetName">Quality Assessment Overview</h1><div class="overview-meta"><span id="datasetMeta"></span><a id="export" class="button" download="tabclinic-review.csv">Export ↓</a></div></div><div id="reportCards" class="cards"></div></section>
+      <div class="paper-grid">
+        <section class="panel explorer"><div class="panel-title"><h2>Decision Path Explorer</h2><button id="browseErrors">Browse errors</button></div><div id="casebook" hidden></div><div id="evidence"></div></section>
+        <aside class="panel pipeline"><div class="panel-title"><h2>Patch Pipeline</h2><button id="restartReplay" class="quiet" hidden>Start over</button></div><div class="pipeline-body"><div class="pipeline-section"><span class="section-label">Data sources</span><div id="batchList" role="tablist" aria-label="Select data source"></div><span id="batchCount" class="small muted"></span></div><div class="pipeline-actions"><button id="selectBatch" class="primary">+ Add data</button><button id="addBatch" hidden>+ Add data</button></div><div id="runPanel" hidden></div><section id="incrementalPanel" hidden aria-label="Detection changes"></section><div id="mergedSummary"></div></div></aside>
+      </div>
+    </section>
+  </main>
+  <dialog id="browseDialog" class="browse-dialog"><div class="dialog-title"><h2>Browse errors <span id="batchTitle" class="small muted"></span></h2><button id="closeBrowse" class="quiet" aria-label="Close error browser">×</button></div><section class="analysis"><div class="toolbar"><label class="sr-only" for="filter">View</label><select id="filter"><option value="1">Errors</option><option value="0">All cells</option><option value="tp">True positives</option><option value="fp">False positives</option><option value="fn">Missed errors</option><option value="tn">True negatives</option></select><label class="sr-only" for="columnFilter">Column</label><select id="columnFilter"></select><span id="resultCount" class="muted small"></span></div><div id="issueScroll" class="table-scroll"><table class="issue-table"><colgroup><col class="col-row"><col class="col-field"><col><col class="col-status"></colgroup><thead><tr><th>Row</th><th>Field</th><th>Value</th><th>Result</th></tr></thead><tbody id="cells"></tbody></table></div><div id="listFooter" class="list-footer" hidden><span id="pageLabel" class="small muted"></span><button id="loadMore">Load more</button></div></section></dialog>
+  <dialog id="uploadDialog"><form id="uploadForm"><div class="dialog-title"><h2 id="uploadTitle">Upload CSV</h2><button type="button" id="closeUpload" class="quiet" aria-label="Close">×</button></div><label id="datasetNameField">Dataset name<input id="inputName" placeholder="e.g. Supplier records"></label><label>Source name<input id="inputBatch" placeholder="e.g. December intake"></label><label>Data file<input id="dirtyFile" type="file" accept=".csv,text/csv" required></label><details><summary>Add a reference file (optional)</summary><label>Clean reference<input id="cleanFile" type="file" accept=".csv,text/csv"></label><p class="small muted">Use matching rows and columns to measure detection accuracy.</p></details><button type="submit" class="primary">Import data</button></form></dialog>
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle"><form id="settingsForm"><div class="dialog-title"><h2 id="settingsTitle">Model settings</h2><button id="closeSettings" type="button" class="quiet" aria-label="Close">×</button></div>
+    <label>Provider<select id="provider"><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="custom">OpenAI-compatible endpoint</option></select></label>
+    <label>API base URL<input id="baseUrl" type="url" required placeholder="https://api.openai.com/v1"></label>
+    <label>Model ID<input id="modelId" required placeholder="Enter your provider's model ID" autocomplete="off"></label>
+    <label>API key<input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your API key"></label>
+    <p class="small muted" id="keyStatus">Your key stays in memory until the application closes.</p>
+    <details><summary>Assessment options</summary><label>Node types<select id="nodeMode"><option value="rules">Rule nodes</option><option value="hybrid">Rule and GNN nodes</option></select></label><label>Sample size (%)<input id="samplePercent" type="number" min="1" max="100" value="10" required></label><label>Trees per source<input id="treeCount" type="number" min="1" max="10" value="5" required></label></details>
+    <p class="small muted">Sampled rows are sent to your model provider to construct checks. An optional reference file is used locally to measure accuracy.</p>
+    <p id="settingsError" class="error-text" hidden role="alert"></p><div class="actions"><button type="submit" class="primary">Save settings</button><button id="forgetKey" type="button">Clear API key</button></div>
+  </form></dialog>
+</body>
+</html>

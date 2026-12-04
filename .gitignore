@@ -1,33 +1,40 @@
-.DS_Store
-**/.DS_Store
-__pycache__/
-*.py[cod]
-*.so
-.Python
-.venv/
-venv/
+# Local credentials and machine configuration
 .env
 .env.*
-!.env.example
+*_api_key*
+*api_keys*
+*.pem
+*.key
+.netrc
+.aws/
+.codex/
+.agents/
 
-node_modules/
-
-exports/
-page.png
-page-*.png
-tabclinic_*_final*.png
-tabclinic_layout_*.png
-
-data/tabclinic_uploads/
-
-# The public demo is scoped to the hospital scenario. Add other datasets only
-# after verifying their redistribution licenses.
-data/beers_*.csv
-data/billionaire_*.csv
-data/flights_*.csv
-data/movies_*.csv
-data/rayyan_*.csv
-data/tax_*.csv
-
+# User uploads, generated models/results and working files
+user_data/
+data/
+outputs/
+results/
+logs/
+tmp/
+dist/
 *.log
+*.zip
+*.csv
+*.npz
+*.npy
+*.pt
+*.pth
+*.pkl
+*.pickle
 
+# Environments and generated caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.egg-info/
+.coverage
+htmlcov/
