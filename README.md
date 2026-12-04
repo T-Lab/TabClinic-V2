@@ -9,7 +9,7 @@ trees, while completed assessments remain unchanged.
 
 ## Demonstration
 
-[Watch the 1 min 08 s screencast](docs/demo/tabclinic-walkthrough.mp4) · [Download the MP4](https://raw.githubusercontent.com/T-Lab/TabClinic-V2/main/docs/demo/tabclinic-walkthrough.mp4)
+[Watch the 1 min 32 s screencast](docs/demo/tabclinic-walkthrough.mp4) · [Download the MP4](https://raw.githubusercontent.com/T-Lab/TabClinic-V2/main/docs/demo/tabclinic-walkthrough.mp4)
 
 The screencast opens with CSV upload in the public release, then follows the
 Hospital benchmark case reported in the paper. Across two 500-row sources, the
